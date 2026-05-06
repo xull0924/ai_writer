@@ -212,6 +212,7 @@ function defaultSidebarWidth(): number {
 export function BookSidebar({ bookId, theme, t, sse }: BookSidebarProps) {
   const sidebarView = useChatStore((s) => s.sidebarView);
   const [width, setWidth] = useState(defaultSidebarWidth);
+  const [collapsed, setCollapsed] = useState(false);
   const dragging = useRef(false);
 
   const onMouseDown = useCallback((e: React.MouseEvent) => {
@@ -234,21 +235,36 @@ export function BookSidebar({ bookId, theme, t, sse }: BookSidebarProps) {
   }, [width]);
 
   return (
-    <aside
-      className="hidden lg:flex shrink-0 flex-col bg-background/30 backdrop-blur-sm overflow-y-auto relative"
-      style={{ width }}
-    >
-      {/* Resize handle */}
-      <div
-        onMouseDown={onMouseDown}
-        className="absolute left-0 top-0 h-full w-1 cursor-col-resize hover:bg-primary/20 active:bg-primary/30 transition-colors z-10"
-      />
-      {sidebarView === "artifact" ? (
-        <ArtifactView bookId={bookId} />
-      ) : (
-        <PanelView bookId={bookId} theme={theme} t={t} sse={sse} />
+    <>
+      {collapsed && (
+        <button
+          onClick={() => setCollapsed(false)}
+          className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-50 w-6 h-12 bg-card border border-border/40 rounded-l-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors shadow-sm"
+        >
+          <PanelRightOpen size={14} />
+        </button>
       )}
-    </aside>
+      <aside
+        className={`hidden lg:flex shrink-0 flex-col bg-background/30 backdrop-blur-sm overflow-y-auto relative transition-all duration-300 ${collapsed ? "w-0 opacity-0 pointer-events-none" : "opacity-100"}`}
+        style={collapsed ? { width: 0 } : { width }}
+      >
+        <button
+          onClick={() => setCollapsed(true)}
+          className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-6 h-12 bg-card border border-border/40 rounded-l-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors shadow-sm"
+        >
+          <PanelRightClose size={14} />
+        </button>
+        <div
+          onMouseDown={onMouseDown}
+          className="absolute left-0 top-0 h-full w-1 cursor-col-resize hover:bg-primary/20 active:bg-primary/30 transition-colors z-10"
+        />
+        {sidebarView === "artifact" ? (
+          <ArtifactView bookId={bookId} />
+        ) : (
+          <PanelView bookId={bookId} theme={theme} t={t} sse={sse} />
+        )}
+      </aside>
+    </>
   );
 }
 
