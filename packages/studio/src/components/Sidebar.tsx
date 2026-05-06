@@ -309,77 +309,76 @@ export function Sidebar({ nav, activePage, sse, t }: {
           </div>
         </div>
 
-        {/* System Section */}
+        {/* ========== 系统板块（已注释）========== */}
+        {/* 
         <div>
           <div className="px-3 mb-3">
             <span className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold">
               {t("nav.system")}
             </span>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             <SidebarItem
-              label={t("create.genre")}
-              icon={<Boxes size={16} />}
-              active={activePage === "genres"}
-              onClick={nav.toGenres}
-            />
-            <SidebarItem
-              label={t("nav.config")}
-              icon={<Settings size={16} />}
-              active={activePage === "services"}
-              onClick={nav.toServices}
-            />
-{/*            <SidebarItem
               label={t("nav.daemon")}
-              icon={<Zap size={16} />}
+              icon={<Terminal size={14} />}
               active={activePage === "daemon"}
               onClick={nav.toDaemon}
-              badge={daemon?.running ? t("nav.running") : undefined}
-              badgeColor={daemon?.running ? "bg-emerald-500/10 text-emerald-500" : "bg-muted text-muted-foreground"}
-            />*/}
+              badge={daemon?.running ? "ON" : "OFF"}
+              badgeColor={daemon?.running ? "bg-emerald-500/20 text-emerald-500" : "bg-muted-foreground/10 text-muted-foreground"}
+            />
             <SidebarItem
               label={t("nav.logs")}
-              icon={<Terminal size={16} />}
+              icon={<ScrollText size={14} />}
               active={activePage === "logs"}
               onClick={nav.toLogs}
             />
           </div>
         </div>
+        */}
 
-        {/* Tools Section */}
+        {/* ========== 工具板块（已注释）========== */}
+        {/* 
         <div>
           <div className="px-3 mb-3">
             <span className="text-[11px] uppercase tracking-widest text-muted-foreground font-bold">
               {t("nav.tools")}
             </span>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             <SidebarItem
-              label={t("nav.style")}
-              icon={<Wand2 size={16} />}
-              active={activePage === "style"}
-              onClick={nav.toStyle}
-            />
-            <SidebarItem
-              label={t("nav.import")}
-              icon={<FileInput size={16} />}
-              active={activePage === "import"}
-              onClick={nav.toImport}
+              label={t("nav.doctor")}
+              icon={<Stethoscope size={14} />}
+              active={activePage === "doctor"}
+              onClick={nav.toDoctor}
             />
             <SidebarItem
               label={t("nav.radar")}
-              icon={<TrendingUp size={16} />}
+              icon={<TrendingUp size={14} />}
               active={activePage === "radar"}
               onClick={nav.toRadar}
             />
             <SidebarItem
-              label={t("nav.doctor")}
-              icon={<Stethoscope size={16} />}
-              active={activePage === "doctor"}
-              onClick={nav.toDoctor}
+              label={t("nav.import")}
+              icon={<FileInput size={14} />}
+              active={activePage === "import"}
+              onClick={nav.toImport}
+            />
+            <SidebarItem
+              label={t("nav.genres")}
+              icon={<Wand2 size={14} />}
+              active={activePage === "genres"}
+              onClick={nav.toGenres}
+            />
+            <SidebarItem
+              label={t("nav.style")}
+              icon={<Settings size={14} />}
+              active={activePage === "style"}
+              onClick={nav.toStyle}
             />
           </div>
         </div>
+        */}
+        
       </div>
 
       {/* Footer / Status Area — only show when agent is online */}

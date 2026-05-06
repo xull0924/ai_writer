@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import react from "@vitejs/plugin-react-swc";
 import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
 
@@ -16,7 +16,6 @@ export default defineConfig({
       "/api/v1/events": {
         target: `http://localhost:${process.env.INKOS_STUDIO_PORT ?? "4569"}`,
         changeOrigin: true,
-        // SSE needs unbuffered streaming — bypass http-proxy response handling
         selfHandleResponse: true,
         configure: (proxy) => {
           proxy.on("proxyRes", (proxyRes, _req, res) => {

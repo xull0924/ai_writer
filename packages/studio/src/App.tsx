@@ -51,7 +51,8 @@ export function App() {
   useEffect(() => {
     if (project) {
       if (!project.languageExplicit) {
-        setShowLanguageSelector(true);
+        // 默认使用中文，不再显示语言选择器
+        void postApi("/project/language", { language: "zh" });
       }
       setReady(true);
     }

@@ -37,6 +37,22 @@
     "overrides": {
       "@mariozechner/pi-ai": "0.67.1",
       "@mariozechner/pi-agent-core": "0.67.1"
-    }
+    },
+    "onlyBuiltDependencies": [
+      "@swc/core",
+      "esbuild",
+      "msw",
+      "protobufjs"
+    ]
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "esbuild": "^0.28.0",
+    "pnpm": "^10.33.2",
+    "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react-swc": "^4.3.0",
+    "esbuild-wasm": "^0.28.0"
   }
 }

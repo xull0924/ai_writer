@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs kill -9)",
+      "Bash(pnpm dev *)",
+      "Bash(pkill -9 node)",
+      "Bash(pkill -9 vite)",
+      "Read(//Users/wacai/**)",
+      "Bash(pnpm dev:client)"
+    ]
+  }
+}

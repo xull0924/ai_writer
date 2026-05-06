@@ -273,30 +273,6 @@ export function Dashboard({ nav, sse, theme, t }: { nav: Nav; sse: { messages: R
 
                 <div className="flex items-center gap-3 shrink-0 ml-6">
                   <button
-                    onClick={async () => {
-                      try { await postApi(`/books/${book.id}/write-next`); }
-                      catch (e) { alert(e instanceof Error ? e.message : "Write failed"); }
-                    }}
-                    disabled={isWriting}
-                    className={`flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all shadow-sm ${
-                      isWriting
-                        ? "bg-primary/20 text-primary cursor-wait animate-pulse"
-                        : "bg-secondary text-foreground hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/20 hover:scale-105 active:scale-95"
-                    }`}
-                  >
-                    {isWriting ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-primary/20 border-t-primary rounded-full animate-spin" />
-                        {t("dash.writing")}
-                      </>
-                    ) : (
-                      <>
-                        <Zap size={16} />
-                        {t("dash.writeNext")}
-                      </>
-                    )}
-                  </button>
-                  <button
                     onClick={() => nav.toAnalytics(book.id)}
                     className="p-3 rounded-xl bg-secondary text-muted-foreground hover:text-primary hover:bg-primary/10 hover:border-primary/30 hover:shadow-md hover:scale-105 active:scale-95 transition-all border border-border/50 shadow-sm"
                     title={t("dash.stats")}
@@ -314,65 +290,10 @@ export function Dashboard({ nav, sse, theme, t }: { nav: Nav; sse: { messages: R
                 </div>
               </div>
 
-              {/* Enhanced progress indicator */}
-              {isWriting && (
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-secondary overflow-hidden">
-                   <div className="h-full bg-primary w-1/3 animate-[progress_2s_ease-in-out_infinite]" />
-                </div>
-              )}
             </div>
           );
         })}
       </div>
-
-      {/* Modern writing progress panel */}
-      {writingBooks.size > 0 && logEvents.length > 0 && (
-        <div className="glass-panel rounded-2xl p-8 border-primary/20 bg-primary/[0.02] shadow-2xl shadow-primary/5 fade-in">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-primary text-primary-foreground shadow-lg shadow-primary/20">
-                <Flame size={18} className="animate-pulse" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold uppercase tracking-widest text-primary"> Manuscript Foundry</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">Real-time LLM generation tracking</p>
-              </div>
-            </div>
-            {progressEvent && (
-              <div className="flex items-center gap-4 text-xs font-bold text-primary px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
-                <div className="flex items-center gap-2">
-                  <Clock size={12} />
-                  <span>{Math.round(((progressEvent.data as { elapsedMs?: number })?.elapsedMs ?? 0) / 1000)}s</span>
-                </div>
-                <div className="w-px h-3 bg-primary/20" />
-                <div className="flex items-center gap-2">
-                  <Zap size={12} />
-                  <span>{((progressEvent.data as { totalChars?: number })?.totalChars ?? 0).toLocaleString()} Chars</span>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="space-y-2 font-mono text-xs bg-black/5 dark:bg-black/20 p-6 rounded-xl border border-border/50 max-h-[200px] overflow-y-auto scrollbar-thin">
-            {logEvents.map((msg, i) => {
-              const d = msg.data as { tag?: string; message?: string };
-              return (
-                <div key={i} className="flex gap-3 leading-relaxed animate-in fade-in slide-in-from-left-2 duration-300">
-                  <span className="text-primary/60 font-bold shrink-0">[{d.tag}]</span>
-                  <span className="text-muted-foreground">{d.message}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      <style>{`
-        @keyframes progress {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(300%); }
-        }
-      `}</style>
     </div>
   );
 }
