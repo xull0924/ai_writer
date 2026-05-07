@@ -6,7 +6,14 @@
       "Bash(pkill -9 node)",
       "Bash(pkill -9 vite)",
       "Read(//Users/wacai/**)",
-      "Bash(pnpm dev:client)"
+      "Bash(pnpm dev:client)",
+      "Bash(kill 5138 5153 5152 5166 5151 5165 5167)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'feat: add collapsable functionality to BookSidebar *)",
+      "Bash(git pull *)",
+      "Bash(git push *)",
+      "Bash(curl -v http://localhost:4567/api/health)",
+      "Bash(curl -v http://localhost:4567/)"
     ]
   }
 }
