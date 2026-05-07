@@ -51,8 +51,8 @@ export function App() {
   useEffect(() => {
     if (project) {
       if (!project.languageExplicit) {
-        // 默认使用中文，不再显示语言选择器
-        void postApi("/project/language", { language: "zh" });
+        // 显示语言选择器让用户选择
+        setShowLanguageSelector(true);
       }
       setReady(true);
     }
@@ -147,6 +147,15 @@ export function App() {
                 className={`text-xs px-2 py-0.5 rounded ${currentLang === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
               >
                 EN
+              </button>
+              <button
+                onClick={async () => {
+                  await putApi("/project", { language: "ko" });
+                  refetchProject();
+                }}
+                className={`text-xs px-2 py-0.5 rounded ${currentLang === "ko" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+              >
+                KR
               </button>
             </div>
 
